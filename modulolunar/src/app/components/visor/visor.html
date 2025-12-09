@@ -1,0 +1,58 @@
+<div class="visor-container" *ngIf="mineral">
+  <div class="visor-header">
+    <h3>{{ getTexto('Detalle del Mineral', 'Mineral Details') }}</h3>
+    <span class="formato-badge" [class.americano]="formato === 'americano'">
+      {{ formato === 'americano' ? '🇺🇸 American Format' : '🇪🇺 Formato Europeo' }}
+    </span>
+  </div>
+  
+  <div class="visor-content">
+    <div class="visor-section">
+      <h4>{{ getTexto('Información Básica', 'Basic Information') }}</h4>
+      <dl>
+        <dt>{{ getTexto('ID', 'ID') }}:</dt>
+        <dd><code>{{ mineral.id }}</code></dd>
+        
+        <dt>{{ getTexto('Nombre', 'Name') }}:</dt>
+        <dd><strong>{{ mineral.nombre }}</strong></dd>
+        
+        <dt>{{ getTexto('Grupo/Origen', 'Group/Origin') }}:</dt>
+        <dd>{{ getGrupoTraducido() }}</dd>
+      </dl>
+    </div>
+
+    <div class="visor-section">
+      <h4>{{ getTexto('Propiedades Físicas', 'Physical Properties') }}</h4>
+      <dl>
+        <dt>{{ getTexto('Dureza (Mohs)', 'Hardness (Mohs)') }}:</dt>
+        <dd>{{ mineral.dureza }}</dd>
+        
+        <dt>{{ getTexto('Tamaño de Grano', 'Grain Size') }}:</dt>
+        <dd>{{ getTamanoGranoTraducido() }}</dd>
+        
+        <dt>{{ getTexto('Tamaño de Cristales', 'Crystal Size') }}:</dt>
+        <dd>{{ mineral.tamanoCristales }}</dd>
+        
+        <dt>{{ getTexto('Textura', 'Texture') }}:</dt>
+        <dd>{{ getTexturaTraducida() }}</dd>
+      </dl>
+    </div>
+
+    <div class="visor-section">
+      <h4>{{ getTexto('Características Adicionales', 'Additional Characteristics') }}</h4>
+      <dl>
+        <dt>{{ getTexto('Clasificación', 'Classification') }}:</dt>
+        <dd>{{ getClasificacionTraducida() }}</dd>
+        
+        <dt>{{ getTexto('Temperatura de Formación', 'Formation Temperature') }}:</dt>
+        <dd class="temperature">{{ getTemperaturaFormateada() }}</dd>
+        
+        <dt>{{ getTexto('Estructura', 'Structure') }}:</dt>
+        <dd>{{ mineral.estructura || getTexto('No especificada', 'Not specified') }}</dd>
+        
+        <dt>{{ getTexto('Forma de los Granos', 'Grain Shape') }}:</dt>
+        <dd>{{ mineral.formaGranos || getTexto('No especificada', 'Not specified') }}</dd>
+      </dl>
+    </div>
+  </div>
+</div>

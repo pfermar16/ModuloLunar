@@ -1,0 +1,285 @@
+<div class="configurador-container">
+  <div class="configurador-header">
+    <h2>{{ titulo }}</h2>
+    <div class="validacion-indicator" [class.valido]="esValido">
+      <span class="emoji">{{ esValido ? '😊' : '😠' }}</span>
+      <span class="texto">{{ esValido ? 'Roca Válida' : 'Roca No Válida' }}</span>
+    </div>
+  </div>
+
+  <div class="criterio-actual">
+    <strong>Criterio actual:</strong> {{ getCriterioDescripcion() }}
+  </div>
+
+  <form (ngSubmit)="onSubmit()" #mineralForm="ngForm" class="form-config" [class.reducido]="tipoFormulario === 'reducido'">
+    
+    <!-- FORMA EXTENDIDA: Con Labels -->
+    <ng-container *ngIf="tipoFormulario === 'extendido'">
+      
+      <div class="form-group">
+        <label for="id">ID del Mineral *</label>
+        <input 
+          type="text" 
+          id="id" 
+          [(ngModel)]="mineral.id" 
+          name="id"
+          [disabled]="modoEdicion"
+          (ngModelChange)="onInputChange()"
+          required
+          pattern="[A-Z]{2}[0-9]{4}[A-Z]{2}"
+          class="form-control">
+        <small>Formato: LLDDDDLL (ej: AB1234CD)</small>
+      </div>
+
+      <div class="form-group">
+        <label for="nombre">Nombre del Mineral *</label>
+        <input 
+          type="text" 
+          id="nombre" 
+          [(ngModel)]="mineral.nombre" 
+          name="nombre"
+          (ngModelChange)="onInputChange()"
+          required
+          class="form-control">
+        <small>Nombre libre del mineral</small>
+      </div>
+
+      <div class="form-group">
+        <label for="grupo">Grupo/Origen *</label>
+        <select id="grupo" [(ngModel)]="mineral.grupo" name="grupo" (ngModelChange)="onInputChange()" required class="form-control">
+          <option value="igneas">Ígneas</option>
+          <option value="metamorficas">Metamórficas</option>
+          <option value="sedimentarias">Sedimentarias</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="dureza">Dureza (Escala de Mohs: 1-10)</label>
+        <input 
+          type="range" 
+          id="dureza" 
+          [(ngModel)]="mineral.dureza" 
+          name="dureza"
+          (ngModelChange)="onInputChange()"
+          min="1" 
+          max="10" 
+          step="0.1"
+          class="form-range">
+        <span class="value-display">{{ mineral.dureza }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="tamanoGrano">Tamaño de Grano</label>
+        <select id="tamanoGrano" [(ngModel)]="mineral.tamanoGrano" name="tamanoGrano" (ngModelChange)="onInputChange()" class="form-control">
+          <option value="muy-grueso">Grano muy grueso: > 30 mm</option>
+          <option value="grueso">Grano grueso: 5 a 30 mm</option>
+          <option value="medio">Grano medio: 2 a 5 mm</option>
+          <option value="fino">Grano fino: < 2 mm</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="clasificacion">Clasificación</label>
+        <select id="clasificacion" [(ngModel)]="mineral.clasificacion" name="clasificacion" (ngModelChange)="onInputChange()" class="form-control">
+          <option value="construccion">Rocas de construcción</option>
+          <option value="ornamentales">Rocas ornamentales</option>
+          <option value="utensilios">Rocas de uso en utensilios</option>
+          <option value="machacadas">Piedras machacadas</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="tamanoCristales">Tamaño de Cristales (0-10)</label>
+        <input 
+          type="number" 
+          id="tamanoCristales" 
+          [(ngModel)]="mineral.tamanoCristales" 
+          name="tamanoCristales"
+          (ngModelChange)="onInputChange()"
+          min="0" 
+          max="10" 
+          step="1"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="temperaturaFormacion">Temperatura de Formación (°K)</label>
+        <input 
+          type="number" 
+          id="temperaturaFormacion" 
+          [(ngModel)]="mineral.temperaturaFormacion" 
+          name="temperaturaFormacion"
+          (ngModelChange)="onInputChange()"
+          min="-100" 
+          max="1000"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="estructura">Estructura</label>
+        <input 
+          type="text" 
+          id="estructura" 
+          [(ngModel)]="mineral.estructura" 
+          name="estructura"
+          (ngModelChange)="onInputChange()"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="formaGranos">Forma de los Granos</label>
+        <input 
+          type="text" 
+          id="formaGranos" 
+          [(ngModel)]="mineral.formaGranos" 
+          name="formaGranos"
+          (ngModelChange)="onInputChange()"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="textura">Textura</label>
+        <select id="textura" [(ngModel)]="mineral.textura" name="textura" (ngModelChange)="onInputChange()" class="form-control">
+          <option value="vitrea">Vítrea</option>
+          <option value="afanitica">Afanítica</option>
+          <option value="faneritica">Fanerítica</option>
+        </select>
+      </div>
+
+    </ng-container>
+
+    <!-- FORMA REDUCIDA: Con Placeholders -->
+    <ng-container *ngIf="tipoFormulario === 'reducido'">
+      
+      <div class="form-group">
+        <input 
+          type="text" 
+          [(ngModel)]="mineral.id" 
+          name="id"
+          [disabled]="modoEdicion"
+          (ngModelChange)="onInputChange()"
+          required
+          pattern="[A-Z]{2}[0-9]{4}[A-Z]{2}"
+          placeholder="ID del Mineral (LLDDDDLL) *"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <input 
+          type="text" 
+          [(ngModel)]="mineral.nombre" 
+          name="nombre"
+          (ngModelChange)="onInputChange()"
+          required
+          placeholder="Nombre del Mineral *"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <select [(ngModel)]="mineral.grupo" name="grupo" (ngModelChange)="onInputChange()" required class="form-control">
+          <option value="" disabled>Seleccionar Grupo/Origen *</option>
+          <option value="igneas">Ígneas</option>
+          <option value="metamorficas">Metamórficas</option>
+          <option value="sedimentarias">Sedimentarias</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <input 
+          type="range" 
+          [(ngModel)]="mineral.dureza" 
+          name="dureza"
+          (ngModelChange)="onInputChange()"
+          min="1" 
+          max="10" 
+          step="0.1"
+          class="form-range">
+        <span class="value-display">Dureza: {{ mineral.dureza }}</span>
+      </div>
+
+      <div class="form-group">
+        <select [(ngModel)]="mineral.tamanoGrano" name="tamanoGrano" (ngModelChange)="onInputChange()" class="form-control">
+          <option value="" disabled>Tamaño de Grano</option>
+          <option value="muy-grueso">Muy grueso (> 30mm)</option>
+          <option value="grueso">Grueso (5-30mm)</option>
+          <option value="medio">Medio (2-5mm)</option>
+          <option value="fino">Fino (< 2mm)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <select [(ngModel)]="mineral.clasificacion" name="clasificacion" (ngModelChange)="onInputChange()" class="form-control">
+          <option value="" disabled>Clasificación</option>
+          <option value="construccion">Construcción</option>
+          <option value="ornamentales">Ornamentales</option>
+          <option value="utensilios">Utensilios</option>
+          <option value="machacadas">Machacadas</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <input 
+          type="number" 
+          [(ngModel)]="mineral.tamanoCristales" 
+          name="tamanoCristales"
+          (ngModelChange)="onInputChange()"
+          min="0" 
+          max="10" 
+          step="1"
+          placeholder="Tamaño de Cristales (0-10)"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <input 
+          type="number" 
+          [(ngModel)]="mineral.temperaturaFormacion" 
+          name="temperaturaFormacion"
+          (ngModelChange)="onInputChange()"
+          min="-100" 
+          max="1000"
+          placeholder="Temperatura de Formación (°K)"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <input 
+          type="text" 
+          [(ngModel)]="mineral.estructura" 
+          name="estructura"
+          (ngModelChange)="onInputChange()"
+          placeholder="Estructura"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <input 
+          type="text" 
+          [(ngModel)]="mineral.formaGranos" 
+          name="formaGranos"
+          (ngModelChange)="onInputChange()"
+          placeholder="Forma de los Granos"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <select [(ngModel)]="mineral.textura" name="textura" (ngModelChange)="onInputChange()" class="form-control">
+          <option value="" disabled>Textura</option>
+          <option value="vitrea">Vítrea</option>
+          <option value="afanitica">Afanítica</option>
+          <option value="faneritica">Fanerítica</option>
+        </select>
+      </div>
+
+    </ng-container>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="!esValido">
+        {{ modoEdicion ? 'Actualizar' : 'Agregar' }} Mineral
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>

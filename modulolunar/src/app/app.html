@@ -1,0 +1,74 @@
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-content">
+      <div class="header-title">
+        <span class="header-icon">🌙</span>
+        <h1>{{ title }}</h1>
+      </div>
+      <p class="header-subtitle">Sistema de Gestión de Minerales Lunares - Astronauta Agmunsen</p>
+      
+      <div class="controles-globales">
+        <div class="control-group">
+          <label for="criterio">Criterio de Validación:</label>
+          <select id="criterio" [(ngModel)]="criterioActual" (ngModelChange)="onCriterioChange()" class="control-select">
+            <option value="igneas">Ígneas</option>
+            <option value="metamorficas">Metamórficas</option>
+            <option value="sedimentarias">Sedimentarias</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="tipoFormulario">Tipo de Formulario:</label>
+          <select id="tipoFormulario" [(ngModel)]="tipoFormulario" class="control-select">
+            <option value="extendido">Extendido</option>
+            <option value="reducido">Reducido</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="formatoSalida">Formato de Salida:</label>
+          <select id="formatoSalida" [(ngModel)]="formatoSalida" class="control-select">
+            <option value="europeo">🇪🇺 Europeo</option>
+            <option value="americano">🇺🇸 Americano</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="content-grid">
+      <section class="config-section">
+        <app-configurador
+          [titulo]="modoEdicion ? 'Editar Mineral' : 'Registrar Nuevo Mineral'"
+          [mineral]="mineralActual"
+          [modoEdicion]="modoEdicion"
+          [tipoFormulario]="tipoFormulario"
+          (submitForm)="handleSubmit($event)"
+          (cancelForm)="handleCancel()">
+        </app-configurador>
+      </section>
+
+      <section class="table-section">
+        <app-tabla-visor
+          [minerals]="minerals"
+          [criterioActual]="criterioActual"
+          (editMineral)="handleEdit($event)"
+          (deleteMineral)="handleDelete($event)"
+          (verDetalle)="handleVerDetalle($event)">
+        </app-tabla-visor>
+
+        <div class="detalle-section" *ngIf="mineralSeleccionado">
+          <app-visor
+            [mineral]="mineralSeleccionado"
+            [formato]="formatoSalida">
+          </app-visor>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>© Misión Lunar 2025 | Angular 21 | Autor: Pablo Fernández</p>
+  </footer>
+</div>

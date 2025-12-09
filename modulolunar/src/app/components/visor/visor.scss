@@ -1,0 +1,84 @@
+.visor-container {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.visor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+h3 {
+  color: #1e293b;
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.formato-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: #dbeafe;
+  color: #1e40af;
+
+  &.americano {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+}
+
+.visor-content {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.visor-section {
+  border-left: 3px solid #3b82f6;
+  padding-left: 1rem;
+  background: #f8fafc;
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+h4 {
+  color: #334155;
+  font-size: 1rem;
+  margin: 0 0 1rem 0;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+dt {
+  font-weight: 600;
+  color: #64748b;
+}
+
+dd {
+  margin: 0;
+  color: #1e293b;
+}
+
+.temperature {
+  font-weight: 700;
+  color: #3b82f6;
+  font-size: 1.1rem;
+}
+
+code {
+  background: #f1f5f9;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+}

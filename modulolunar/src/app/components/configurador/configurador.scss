@@ -1,0 +1,155 @@
+.configurador-container {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.configurador-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+h2 {
+  color: #1e293b;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.validacion-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: #fee2e2;
+  border: 2px solid #fca5a5;
+  transition: all 0.3s;
+
+  &.valido {
+    background: #d1fae5;
+    border-color: #6ee7b7;
+  }
+
+  .emoji {
+    font-size: 1.5rem;
+  }
+
+  .texto {
+    font-weight: 600;
+    color: #1e293b;
+  }
+}
+
+.criterio-actual {
+  background: #f1f5f9;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #3b82f6;
+
+  strong {
+    color: #1e293b;
+  }
+}
+
+.form-config {
+  display: grid;
+  gap: 1.5rem;
+
+  &.reducido {
+    gap: 1rem;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+label {
+  font-weight: 600;
+  color: #334155;
+  font-size: 0.9rem;
+}
+
+.form-control {
+  padding: 0.75rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  
+  &:focus {
+    outline: none;
+    border-color: #3b82f6;
+  }
+  
+  &:disabled {
+    background-color: #f1f5f9;
+    cursor: not-allowed;
+  }
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+}
+
+.form-range {
+  padding: 0;
+}
+
+small {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.value-display {
+  font-weight: 600;
+  color: #3b82f6;
+  font-size: 1.1rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 1rem;
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+  
+  &:hover:not(:disabled) {
+    background: #2563eb;
+  }
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: #334155;
+  
+  &:hover {
+    background: #cbd5e1;
+  }
+}
